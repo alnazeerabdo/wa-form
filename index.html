@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>نموذج التواصل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #25D366;
+      --green-dark: #128C7E;
+      --green-light: #dcfce7;
+      --ink: #0f1f1a;
+      --muted: #6b7c78;
+      --surface: #ffffff;
+      --border: #d4e6df;
+      --bg: #f0f7f4;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(37,211,102,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(18,140,126,0.07) 0%, transparent 50%);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 540px;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.04),
+        0 20px 60px rgba(37,211,102,0.1),
+        0 0 0 1px rgba(37,211,102,0.12);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .wa-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+
+    .wa-icon svg { width: 30px; height: 30px; fill: white; }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    label .required {
+      color: var(--green-dark);
+      margin-right: 3px; /* RTL: right side */
+    }
+
+    label .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 8px; /* RTL: left side since we're RTL */
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fafffe;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      direction: rtl;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(37,211,102,0.15);
+      background: white;
+    }
+
+    input.error, textarea.error, select.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    select option { direction: rtl; }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: #ef4444;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field.has-error .error-msg { display: block; }
+
+    .char-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: left;
+      margin-top: 5px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    .note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* Success overlay */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .success-overlay.show { display: flex; }
+
+    .success-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .success-icon svg { width: 32px; height: 32px; fill: var(--green-dark); }
+
+    .success-card h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .success-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="wa-icon">
+        <!-- WhatsApp icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+      </div>
+      <h1>نموذج التواصل</h1>
+      <p class="subtitle">أجب على الأسئلة وسيتم فتح واتساب تلقائياً بالبيانات</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════ -->
+    <!--   غيّر الأسئلة هنا حسب احتياجك     -->
+    <!-- ════════════════════════════════════ -->
+
+    <div class="field" id="field-name">
+      <label><span class="num">١</span> الاسم الكامل <span class="required">*</span></label>
+      <input type="text" id="name" placeholder="مثال: محمد أحمد" />
+      <div class="error-msg">هذا الحقل مطلوب</div>
+    </div>
+
+    <div class="field" id="field-service">
+      <label><span class="num">٢</span> الخدمة المطلوبة <span class="required">*</span></label>
+      <select id="service">
+        <option value="">— اختر الخدمة —</option>
+        <option value="تطوير موقع إلكتروني">تطوير موقع إلكتروني</option>
+        <option value="تطبيق جوال">تطبيق جوال</option>
+        <option value="نظام إدارة أعمال">نظام إدارة أعمال</option>
+        <option value="أتمتة بالذكاء الاصطناعي">أتمتة بالذكاء الاصطناعي</option>
+        <option value="دعم تقني وإدارة سيرفرات">دعم تقني وإدارة سيرفرات</option>
+      </select>
+      <div class="error-msg">يرجى اختيار الخدمة</div>
+    </div>
+
+    <div class="field" id="field-budget">
+      <label><span class="num">٣</span> الميزانية التقريبية</label>
+      <select id="budget">
+        <option value="">— اختر النطاق —</option>
+        <option value="أقل من 1,000 ريال">أقل من 1,000 ريال</option>
+        <option value="1,000 – 3,000 ريال">1,000 – 3,000 ريال</option>
+        <option value="3,000 – 7,000 ريال">3,000 – 7,000 ريال</option>
+        <option value="أكثر من 7,000 ريال">أكثر من 7,000 ريال</option>
+        <option value="لم أحدد بعد">لم أحدد بعد</option>
+      </select>
+    </div>
+
+    <div class="field" id="field-details">
+      <label><span class="num">٤</span> تفاصيل المشروع <span class="required">*</span></label>
+      <textarea id="details" maxlength="500" placeholder="صف ما تحتاجه بإيجاز..."></textarea>
+      <div class="char-count"><span id="char-num">0</span> / 500</div>
+      <div class="error-msg">يرجى إدخال تفاصيل المشروع</div>
+    </div>
+
+    <div class="field" id="field-timeline">
+      <label><span class="num">٥</span> متى تحتاج المشروع؟</label>
+      <select id="timeline">
+        <option value="">— اختر التوقيت —</option>
+        <option value="عاجل (أقل من أسبوع)">عاجل (أقل من أسبوع)</option>
+        <option value="خلال أسبوعين">خلال أسبوعين</option>
+        <option value="خلال شهر">خلال شهر</option>
+        <option value="لا يوجد وقت محدد">لا يوجد وقت محدد</option>
+      </select>
+    </div>
+
+    <!-- ════════════════════════════════════ -->
+
+    <button class="submit-btn" onclick="sendToWhatsApp()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      إرسال عبر واتساب
+    </button>
+
+    <p class="note">🔒 بياناتك لا تُرسل لأي سيرفر — تذهب مباشرة لواتساب</p>
+  </div>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+      <h2>جاري الفتح...</h2>
+      <p>يتم فتح واتساب الآن بكل البيانات المدخلة</p>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════
+    // غيّر رقم الواتساب هنا (مع كود الدولة بدون +)
+    const WHATSAPP_NUMBER = "966500000000";
+    // ══════════════════════════════════
+
+    // عداد الأحرف
+    const detailsEl = document.getElementById("details");
+    detailsEl.addEventListener("input", () => {
+      document.getElementById("char-num").textContent = detailsEl.value.length;
+    });
+
+    function validate() {
+      let valid = true;
+
+      const fields = [
+        { id: "name",    fieldId: "field-name",    check: v => v.trim().length > 0 },
+        { id: "service", fieldId: "field-service",  check: v => v !== "" },
+        { id: "details", fieldId: "field-details",  check: v => v.trim().length > 5 },
+      ];
+
+      fields.forEach(({ id, fieldId, check }) => {
+        const el = document.getElementById(id);
+        const field = document.getElementById(fieldId);
+        if (!check(el.value)) {
+          field.classList.add("has-error");
+          el.classList.add("error");
+          valid = false;
+        } else {
+          field.classList.remove("has-error");
+          el.classList.remove("error");
+        }
+      });
+
+      return valid;
+    }
+
+    function sendToWhatsApp() {
+      if (!validate()) return;
+
+      const name     = document.getElementById("name").value.trim();
+      const service  = document.getElementById("service").value;
+      const budget   = document.getElementById("budget").value || "لم يُحدد";
+      const details  = document.getElementById("details").value.trim();
+      const timeline = document.getElementById("timeline").value || "لم يُحدد";
+
+      // بناء الرسالة المرتبة
+      const message = [
+        "مرحباً 👋 لدي استفسار جديد من نموذج التواصل:",
+        "",
+        "━━━━━━━━━━━━━━━━━━",
+        `👤 *الاسم:* ${name}`,
+        `🛠️ *الخدمة المطلوبة:* ${service}`,
+        `💰 *الميزانية:* ${budget}`,
+        `⏰ *التوقيت:* ${timeline}`,
+        "",
+        `📋 *تفاصيل المشروع:*`,
+        details,
+        "━━━━━━━━━━━━━━━━━━",
+      ].join("\n");
+
+      // عرض overlay للحظة
+      document.getElementById("successOverlay").classList.add("show");
+
+      setTimeout(() => {
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
+        document.getElementById("successOverlay").classList.remove("show");
+      }, 900);
+    }
+
+    // إزالة error عند الكتابة
+    ["name","service","details"].forEach(id => {
+      document.getElementById(id).addEventListener("input", function () {
+        this.classList.remove("error");
+        const fieldId = "field-" + id.replace("service","service").replace("details","details").replace("name","name");
+        // just remove from whichever field
+        document.querySelectorAll(".field").forEach(f => {
+          if (f.querySelector("#" + id)) f.classList.remove("has-error");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
